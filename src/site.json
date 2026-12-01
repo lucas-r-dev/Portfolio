@@ -1,0 +1,12 @@
+{
+  "name": "Lucas R. Ruiz",
+  "email": "lucasruiznm@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/lucas-ruiz-nm/",
+  "year": "2026",
+  "nav": [
+    { "id": "home",     "label": "Home",     "href": "index.html" },
+    { "id": "projects", "label": "Projects", "href": "projects.html" },
+    { "id": "resume",   "label": "Résumé",   "href": "resume.html" },
+    { "id": "contact",  "label": "Contact",  "href": "contact.html" }
+  ]
+}

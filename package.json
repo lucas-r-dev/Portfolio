@@ -1,0 +1,9 @@
+{
+  "name": "lucas-ruiz-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Career portfolio website for Lucas R. Ruiz",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

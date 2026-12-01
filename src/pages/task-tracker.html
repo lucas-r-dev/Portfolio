@@ -1,0 +1,127 @@
+<!--page
+{
+  "title": "Task Tracker | Projects | Lucas R. Ruiz",
+  "description": "Task Tracker: a full-stack task management app built with HTML, CSS, JavaScript, Node.js, Express, and MongoDB by Lucas R. Ruiz for a Business Application Programming class.",
+  "nav": "projects"
+}
+-->
+      <a class="back-link" href="projects.html"><span class="arrow" aria-hidden="true">&larr;</span> Back to Projects</a>
+
+      <header>
+        <span class="eyebrow">Business Application Programming · Fall 2026</span>
+        <h1 class="page-title">Task Tracker</h1>
+        <p class="lead">A full-stack web app for creating, viewing, updating, and deleting tasks, each with a status, priority, description, and due date.</p>
+      </header>
+
+      <figure class="shot shot--hero">
+        <a href="assets/img/task-tracker-tasks.webp" data-lightbox><img src="assets/img/task-tracker-tasks.webp" width="2080" height="1332" alt="Task Tracker's All Tasks page: a dark navy layout with sky-blue accents, a navigation bar with Home, Create, Retrieve, Update, and Delete, a status filter, a name search box, and a list of sample tasks showing each task's status, priority, due date, and description."></a>
+        <figcaption>The All Tasks page, shown with sample tasks. <span class="hint">Select the screenshot to enlarge it.</span></figcaption>
+      </figure>
+
+      <dl class="meta" aria-label="Project details">
+        <div>
+          <dt>Course</dt>
+          <dd>Business Application Programming, Fall 2026</dd>
+        </div>
+        <div>
+          <dt>My role</dt>
+          <dd>Interface design, CSS, part of the JavaScript</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>HTML, CSS, JavaScript, Node.js, Express, MongoDB</dd>
+        </div>
+        <div>
+          <dt>Runs on</dt>
+          <dd>A local Node.js server and MongoDB database</dd>
+        </div>
+      </dl>
+
+      <div class="detail-sections">
+        <section class="prose" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>Task Tracker manages a list of tasks. Each task has an ID, a name, a status (To Do, In Progress, or Done), a priority (Low, Medium, or High), a description, and a due date. The browser pages send and load task data through a Node.js and Express web service, which stores every task in a MongoDB database. I built it for my Business Application Programming class.</p>
+        </section>
+
+        <section aria-labelledby="features-title">
+          <h2 id="features-title">What it does</h2>
+          <ul class="feature-list">
+            <li><strong>Dashboard</strong>Counts all tasks, tasks in each status, and overdue tasks.</li>
+            <li><strong>Create</strong>A form for adding a task with all of its details.</li>
+            <li><strong>All Tasks</strong>Lists every task, with a status filter and a name search that updates as you type.</li>
+            <li><strong>Update</strong>Pick a task to open a form pre-filled with its current details, then save the changes.</li>
+            <li><strong>Delete</strong>Pick a task to remove it from the database.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="workflow-title">
+          <h2 id="workflow-title">Workflow: add a task and track it</h2>
+          <ol class="workflow">
+            <li>
+              <div>
+                <h3>Create the task</h3>
+                <p>On the Create page, enter the task's ID, name, status, priority, description, and due date, then select <strong>Create</strong>. The page sends the task as JSON to the web service's <code>POST /create</code> route, which saves it in MongoDB along with the date it was created.</p>
+              </div>
+              <figure class="shot">
+                <a href="assets/img/task-tracker-create.webp" data-lightbox><img src="assets/img/task-tracker-create.webp" width="1520" height="1392" loading="lazy" alt="Task Tracker's Create a task page with a form filled in for a sample task: ID 6, name Submit expense report, status To Do, priority High, a short description, a due date of December 7, 2026, and a Create button."></a>
+                <figcaption>The Create page with a sample task filled in.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div>
+                <h3>Find it in the task list</h3>
+                <p>After saving, the app opens All Tasks, which loads every task from <code>GET /retrieve</code>. The Status menu narrows the list, and the Name box searches as you type. Here the list is filtered to To Do, so the new task appears with the other open work.</p>
+              </div>
+              <figure class="shot">
+                <a href="assets/img/task-tracker-filtered.webp" data-lightbox><img src="assets/img/task-tracker-filtered.webp" width="1520" height="1748" loading="lazy" alt="Task Tracker's All Tasks page filtered to the To Do status, listing three sample tasks, including the newly created Submit expense report task."></a>
+                <figcaption>All Tasks filtered to To Do.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div>
+                <h3>Check progress on the dashboard</h3>
+                <p>The Home page totals the tasks and counts how many are To Do, In Progress, and Done. It also counts as overdue any task that isn't Done and whose due date has passed.</p>
+              </div>
+              <figure class="shot">
+                <a href="assets/img/task-tracker-dashboard.webp" data-lightbox><img src="assets/img/task-tracker-dashboard.webp" width="1520" height="1018" loading="lazy" alt="Task Tracker's Home dashboard showing sample counts: 6 total tasks, 3 To Do, 2 In Progress, 1 Done, and 1 Overdue."></a>
+                <figcaption>The dashboard after the new task was added.</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="build-title">
+          <h2 id="build-title">How it's built</h2>
+          <ol class="stack" aria-label="Application layers, from browser to database">
+            <li><span class="layer">Front end</span><strong>Browser pages</strong>HTML and CSS pages that use JavaScript's Fetch API to send and load tasks as JSON.</li>
+            <li><span class="layer">Back end</span><strong>Web service</strong>A Node.js and Express server that serves the pages and handles each request.</li>
+            <li><span class="layer">Database</span><strong>MongoDB</strong>Stores each task as a document in a tasks collection.</li>
+          </ol>
+          <dl class="routes" aria-label="Web service routes">
+            <div><dt><span class="get">GET</span>/retrieve</dt><dd>Returns every task.</dd></div>
+            <div><dt><span class="get">GET</span>/retrieve-one/:taskid</dt><dd>Returns one task, used to pre-fill the Update form.</dd></div>
+            <div><dt><span class="post">POST</span>/create</dt><dd>Saves a new task with the date it was created.</dd></div>
+            <div><dt><span class="put">PUT</span>/update</dt><dd>Saves changes to a task's name, status, priority, description, and due date.</dd></div>
+            <div><dt><span class="delete">DELETE</span>/delete/:taskid</dt><dd>Removes a task.</dd></div>
+          </dl>
+        </section>
+
+        <section class="prose" aria-labelledby="role-title">
+          <h2 id="role-title">My role</h2>
+          <p>I adapted the guestbook app my professor provided into a task tracker. I added task fields, filters, and dashboard counts, then styled the pages myself with a dark navy theme and sky-blue accents.</p>
+        </section>
+
+        <section class="prose" aria-labelledby="collab-title">
+          <h2 id="collab-title">Collaboration</h2>
+          <p>My professor helped with the backend development and provided many of the JavaScript code snippets the pages use to send and load task data.</p>
+        </section>
+
+        <p class="note prose">Task Tracker runs on a local server and database, so there isn't a live demo. The screenshots show the app's real pages and stylesheet loaded with sample tasks.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="actions">
+        <a class="button" href="projects.html"><span class="arrow" aria-hidden="true">&larr;</span> Back to Projects</a>
+        <a class="button" href="contact.html">Contact me about this project</a>
+      </div>

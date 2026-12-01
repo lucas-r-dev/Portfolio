@@ -1,0 +1,91 @@
+/* =====================================================================
+   THEME — every color, font, spacing and motion setting for the site.
+   Change values here; site.css only references these variables.
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Base colors ------------------------------------------------- */
+  --color-bg:            #0a0b0d;   /* near-black page background        */
+  --color-surface:       #121419;   /* graphite cards and panels         */
+  --color-surface-2:     #181c24;   /* raised / hover surfaces           */
+  --color-border:        #232833;   /* subtle borders                    */
+  --color-border-strong: #343b4a;   /* borders on hover / emphasis       */
+  --color-text:          #eceef0;   /* crisp off-white body text         */
+  --color-text-soft:     #d4d8dd;   /* paragraph text                    */
+  --color-text-muted:    #a2a9b2;   /* secondary text                    */
+
+  /* ---- Blue accents ------------------------------------------------ */
+  --color-accent:        #6aa6ff;   /* main blue: labels, current page, numbers */
+  --color-accent-2:      #55beeb;   /* sky blue (from Task Tracker's theme)     */
+  --color-accent-text:   #bcd4ff;   /* light blue text on blue tints            */
+  --color-accent-soft:   rgba(106, 166, 255, 0.10);  /* blue tint backgrounds   */
+  --color-accent-border: rgba(106, 166, 255, 0.32);  /* blue borders            */
+  --gradient-accent:     linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+
+  --color-button:        #2563eb;   /* primary button (white text, 5.2:1) */
+  --color-button-hover:  #1d4fd8;
+  --color-on-button:     #ffffff;
+
+  --glow-blue:           rgba(37, 99, 235, 0.28);   /* page background glows */
+  --glow-sky:            rgba(85, 190, 235, 0.10);
+  --color-focus:         #9cc4ff;   /* keyboard focus ring               */
+
+  /* API method labels on the Task Tracker page */
+  --color-method-get:    #5fd4a0;
+  --color-method-post:   #6aa6ff;
+  --color-method-put:    #f2c26b;
+  --color-method-delete: #ff8a8a;
+
+  /* ---- Typography -------------------------------------------------- */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono",
+               Consolas, "Liberation Mono", monospace;
+
+  --text-xs:   0.78rem;
+  --text-sm:   0.9rem;
+  --text-base: 1.0625rem;
+  --text-lg:   1.2rem;
+  --text-xl:   clamp(1.5rem, 1.2rem + 1.2vw, 1.9rem);
+  --text-2xl:  clamp(2.2rem, 1.6rem + 3vw, 3.6rem);
+
+  --leading-tight: 1.15;
+  --leading-body:  1.7;
+  --tracking-label: 0.14em;
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    650;
+
+  /* ---- Spacing & layout -------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  --page-max:    72rem;   /* widest content column  */
+  --prose-max:   40rem;   /* comfortable line length */
+  --page-gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+
+  /* ---- Motion ------------------------------------------------------ */
+  --motion-fast:  140ms;   /* hover / focus feedback          */
+  --motion-page:  280ms;   /* fade when a page or image opens */
+  --motion-ease:  cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Visitors who prefer reduced motion get no animation at all. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-page: 0ms;
+  }
+}

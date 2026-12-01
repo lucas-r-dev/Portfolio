@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "task-tracker",
+    "title": "Task Tracker",
+    "context": "Business Application Programming · Class project",
+    "summary": "A full-stack web app for creating, viewing, updating, and deleting tasks, with a dashboard that counts tasks by status and flags overdue ones. I designed the interfaces, wrote the stylesheet, and wrote part of the JavaScript.",
+    "tags": ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB"],
+    "page": "task-tracker.html",
+    "linkLabel": "Read the Task Tracker project details",
+    "featured": true,
+    "image": "assets/img/task-tracker-tasks.webp",
+    "imageWidth": 2080,
+    "imageHeight": 1332,
+    "imageAlt": "Task Tracker's All Tasks page: a dark navy layout with sky-blue accents, a navigation bar with Home, Create, Retrieve, Update, and Delete, a status filter, a name search box, and a list of sample tasks showing each task's status, priority, due date, and description.",
+    "imageCaption": "The All Tasks page, shown with sample tasks."
+  }
+]

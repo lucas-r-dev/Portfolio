@@ -1,0 +1,25 @@
+<!--page
+{
+  "title": "Contact | Lucas R. Ruiz",
+  "description": "Contact Lucas R. Ruiz by email or connect on LinkedIn.",
+  "nav": "contact"
+}
+-->
+      <header>
+        <span class="eyebrow">Get in touch</span>
+        <h1 class="page-title">Contact</h1>
+        <p class="lead">The best way to reach me is by email. You can also connect with me on LinkedIn.</p>
+      </header>
+
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <span class="label" id="email-label">Email</span>
+          <a class="card-link" href="mailto:{{site.email}}" aria-describedby="email-label">{{site.email}}</a>
+          <p class="card-text">Opens your email app with my address filled in.</p>
+        </div>
+        <div class="card contact-card">
+          <span class="label" id="linkedin-label">LinkedIn</span>
+          <a class="card-link" href="{{site.linkedin}}" aria-describedby="linkedin-label">{{site.linkedinDisplay}}</a>
+          <p class="card-text">View my LinkedIn profile.</p>
+        </div>
+      </div>
